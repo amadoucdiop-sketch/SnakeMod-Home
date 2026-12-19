@@ -52,7 +52,7 @@
     let isMod = false;
     let loadingExternal = false;
 
-    let priv;
+    let priv = false;
     let projectImage;
     let projectImageURL;
     let projectData;
@@ -559,7 +559,6 @@
                 ProjectApi.getProjects(
                     projectPage,
                     false,
-                    username,
                     ProjectClient.token,
                 ).then((projectss) => {
                     canRemix.push(...projectss);
@@ -988,7 +987,7 @@
                 </div>
                 <a
                     href="https://studio.penguinmod.com/PenguinMod-Guidelines/PROJECTS"
-                    style="margin-top:6px;color:dodgerblue"
+                    style="margin-top:6px;color:blue"
                     target="_blank"
                 >
                     <LocalizedText
@@ -1414,7 +1413,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 5rem;
         color: white;
         display: flex;
@@ -1566,7 +1565,7 @@
     }
 
     .recommended-tag {
-        background: #00c3ff;
+        background: #0000ff;
         border: 1px solid rgba(0, 0, 0, 0.15);
         border-radius: 4px;
         padding: 2px 4px;
@@ -1609,7 +1608,7 @@
 
     .file-picker {
         display: block;
-        background-color: #00c3ff;
+        background-color: #0000ff;
         color: white;
         border-radius: 1000px;
         width: 100%;
@@ -1694,7 +1693,7 @@
     .guidelines-link {
         background: transparent;
         border: 0;
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         cursor: pointer;
     }

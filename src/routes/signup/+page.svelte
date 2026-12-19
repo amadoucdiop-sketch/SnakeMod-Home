@@ -22,7 +22,7 @@
     import TranslationHandler from "../../resources/translations.js";
     import Authentication from "../../resources/authentication.js";
     import CountryLookup from "../../resources/country-lookup.json";
-    
+
     import validateRedirect from "../../resources/validate-redirect.js";
 
     let currentLang = "en";
@@ -176,7 +176,9 @@
                     }
 
                     // redirect
-                    window.location.href = validateRedirect(redir_link ? redir_link : "/");
+                    window.location.href = validateRedirect(
+                        redir_link ? redir_link : "/",
+                    );
                 },
                 (err) => {
                     canCreateAccount = false;
@@ -408,53 +410,9 @@
         showingPassword = !showingPassword;
     };
 
-    function addOAuthEventListener() {
-        window.addEventListener("message", (event) => {
-            if (event.origin !== PUBLIC_API_URL) return;
-
-            if (!event.data) return;
-
-            const { username, token } = event.data;
-
-            localStorage.setItem("username", username);
-            localStorage.setItem("token", token);
-
-            if (embed) {
-                const opener = window.opener || window.parent;
-
-                function post(data) {
-                    opener.postMessage(data, `/`);
-                }
-
-                post();
-
-                window.close();
-                return;
-            }
-
-            location.href = validateRedirect(redir_link ? redir_link : "/");
-        });
-    }
-
+    // TODO: oauth (here, signin, settings + addmethod) doesn't respect redir link. it should.
     function oauthFrame(method) {
-        let iframe = window.open(
-            `${PUBLIC_API_URL}/api/v1/users/createoauthaccount?method=${method}`,
-            `Sign up with ${method}`,
-            "width=500,height=500",
-        );
-
-        if (!iframe) {
-            alert(
-                TranslationHandler.textSafe(
-                    "signup.oauth.nopopup",
-                    currentLang,
-                    "Please enable popups to sign up with {{WEBSITE}}.",
-                ).replace("{{WEBSITE}}", method),
-            );
-            return;
-        }
-
-        addOAuthEventListener();
+        window.location = `${PUBLIC_API_URL}/api/v1/users/createoauthaccount?method=${method}`;
     }
 
     function googleOAuth() {
@@ -544,6 +502,14 @@
                     lang={currentLang}
                 />
             </p>
+            
+            <div class="old-accounts-warning">
+                <p>
+                    You are creating a PenguinMod account.
+                    <br/>
+                    KyloMod is a temporary PenguinMod event rebranding, see <a href="/events/kylomasktakeover">the event for details</a>.
+                </p>
+            </div>
 
             <button class="gsi-material-button" on:click={googleOAuth}>
                 <div class="gsi-material-button-state"></div>
@@ -1087,7 +1053,7 @@
 
     main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) :global(a),
@@ -1110,7 +1076,7 @@
     }
 
     .create-acc[data-canCreate="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }
@@ -1186,6 +1152,14 @@
         height: 96px;
         animation: profile-scroll 10s linear infinite;
         animation-delay: 3s;
+    }
+
+    .old-accounts-warning {
+        background: rgba(255, 196, 0, 0.212);
+        border: 1px solid rgb(143, 95, 32);
+        border-radius: 4px;
+        padding: 0 8px;
+        margin-bottom: 8px;
     }
 
     /* google stuff */

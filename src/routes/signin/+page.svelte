@@ -20,7 +20,7 @@
     import Language from "../../resources/language.js";
     import TranslationHandler from "../../resources/translations.js";
     import Authentication from "../../resources/authentication.js";
-    
+
     import validateRedirect from "../../resources/validate-redirect.js";
 
     let currentLang = "en";
@@ -115,7 +115,9 @@
                         }
 
                         // redirect
-                        window.location.href = validateRedirect(redir_link ? redir_link : "/");
+                        window.location.href = validateRedirect(
+                            redir_link ? redir_link : "/",
+                        );
                     } else {
                         wrongInfo = true;
                     }
@@ -133,53 +135,8 @@
             });
     };
 
-    function addOAuthEventListener() {
-        window.addEventListener("message", (event) => {
-            if (event.origin !== PUBLIC_API_URL) return;
-
-            if (!event.data) return;
-
-            const { username, token } = event.data;
-
-            localStorage.setItem("username", username);
-            localStorage.setItem("token", token);
-
-            if (embed) {
-                const opener = window.opener || window.parent;
-
-                function post(data) {
-                    opener.postMessage(data, `/`);
-                }
-
-                post();
-
-                window.close();
-                return;
-            }
-
-            location.href = validateRedirect(redir_link ? redir_link : "/");
-        });
-    }
-
     function oauthFrame(method) {
-        let iframe = window.open(
-            `${PUBLIC_API_URL}/api/v1/users/loginoauthaccount?method=${method}`,
-            `Login with ${method}`,
-            "width=500,height=500",
-        );
-
-        if (!iframe) {
-            alert(
-                TranslationHandler.textSafe(
-                    "login.oauth.nopopup",
-                    currentLang,
-                    "Please enable popups to login with {{WEBSITE}}.",
-                ).replace("{{WEBSITE}}", method),
-            );
-            return;
-        }
-
-        addOAuthEventListener();
+        window.location = `${PUBLIC_API_URL}/api/v1/users/loginoauthaccount?method=${method}`;
     }
 
     function googleOAuth() {
@@ -238,16 +195,11 @@
             </p>
 
             <div class="old-accounts-warning">
-                {@html generateMarkdown(`${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line1",
-                    currentLang,
-                    "Due to server issues, accounts & projects created from November 2024 to January 2025 have been deleted.",
-                )}
-                ${TranslationHandler.textSafe(
-                    "login.linkto.oldaccounts2025.line2",
-                    currentLang,
-                    "Check the post [here](https://penguinmod.com/devposts/3-18-2025-shutdown-incident) for more information.",
-                )}`)}
+                <p>
+                    Make sure you are signing in on penguinmod.com only.
+                    <br/>
+                    KyloMod is a temporary PenguinMod event rebranding, see <a href="/events/kylomasktakeover">the event for details</a>.
+                </p>
             </div>
 
             <button class="gsi-material-button" on:click={googleOAuth}>
@@ -646,7 +598,7 @@
 
     main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) :global(a),
@@ -670,7 +622,7 @@
     }
 
     .Login-acc[data-canClick="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }

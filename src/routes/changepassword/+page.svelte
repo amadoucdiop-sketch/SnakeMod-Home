@@ -110,8 +110,22 @@
     };
 
     function toOAuthPage(method) {
-        const url = `${PUBLIC_API_URL}/api/v1/users/addpasswordtooauth?method=${method}&username=${encodeURIComponent(username)}&token=${encodeURIComponent(token)}`;
-        location.href = url;
+        fetch(`${PUBLIC_API_URL}/api/v1/users/getottcode`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((res) => res.json())
+            .then((res) => {
+                if (!res.code) {
+                    throw "NoCode";
+                }
+
+                window.location = `${PUBLIC_API_URL}/api/v1/users/addpasswordtooauth?method=${method}&code=${res.code}`;
+            })
+            .catch((err) => {
+                alert(`Please report this via our contact page: ${err}`);
+            });
     }
 
     function googleOAuth() {
@@ -481,7 +495,7 @@
 
     /* main a {
         margin-top: 8px;
-        color: dodgerblue;
+        color: blue;
         text-decoration: none;
     }
     :global(body.dark-mode) main a {
@@ -503,7 +517,7 @@
     }
 
     .create-acc[data-canCreate="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }

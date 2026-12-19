@@ -63,16 +63,16 @@
                 throw new Error("Invalid method");
         }
 
-        const { username, token } = await fetch(url, {
+        const { token } = await fetch(url, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
             body: JSON.stringify({ at: accessToken, password }),
         }).then((res) => res.json());
 
         localStorage.setItem("token", token);
-        localStorage.setItem("username", username);
 
         location.href = "/";
     }
@@ -337,7 +337,7 @@
     }
 
     .create-acc[data-canCreate="true"] {
-        background: #00c3ff;
+        background: #0000ff;
         cursor: pointer;
         color: white;
     }

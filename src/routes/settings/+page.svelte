@@ -143,6 +143,7 @@
         loggedInChange(username, privateCode);
     });
 
+    // TODO: don't open a popup for this
     function changePassword() {
         const url = "/changepassword";
         let login;
@@ -156,9 +157,9 @@
                 const username = event.data.username;
                 const _token = event.data.token;
 
-                if (username && token) {
+                if (username && _token) {
                     localStorage.setItem("username", username);
-                    localStorage.setItem("token", token);
+                    localStorage.setItem("token", _token);
                     token = _token;
                     // reload but add page query param set to the current tab
                     location.href = `?page=${encodeURIComponent(currentTab)}`;
@@ -204,7 +205,7 @@
 
         ProjectClient.updatePrivateProfile(
             privateProfile,
-            privateToNonFollowers,
+            !privateToNonFollowers,
         );
     }
 
@@ -245,6 +246,8 @@
     let newChangedUsername = "";
     const setNewUsername = async () => {
         await ProjectClient.setNewUsername(newChangedUsername);
+        // clear cache
+        await Authentication.usernameFromCode(undefined, token, true);
         localStorage.setItem("username", newChangedUsername.toLowerCase());
         location.href = "?verified=true";
     };
@@ -312,44 +315,23 @@
             });
     }
 
-    function addOAuthEventListener() {
-        return new Promise((resolve) => {
-            window.addEventListener("message", (event) => {
-                if (event.origin !== PUBLIC_API_URL) return;
-
-                if (!event.data) return;
-
-                const { username, token } = event.data;
-
-                localStorage.setItem("username", username);
-                localStorage.setItem("token", token);
-
-                resolve();
-            });
-        });
-    }
-
     function oauthFrame(method) {
-        let iframe = window.open(
-            `${PUBLIC_API_URL}/api/v1/users/addoauthmethod?method=${method}&username=${ProjectClient.username}&token=${ProjectClient.token}`,
-            `Sign in with ${method}`,
-            "width=500,height=500",
-        );
+        fetch(`${PUBLIC_API_URL}/api/v1/users/getottcode`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        })
+            .then((res) => res.json())
+            .then((res) => {
+                if (!res.code) {
+                    throw "NoCode";
+                }
 
-        if (!iframe) {
-            alert(
-                TranslationHandler.textSafe(
-                    "login.oauth.nopopup",
-                    currentLang,
-                    "Please enable popups to login with {{WEBSITE}}.",
-                ).replace("{{WEBSITE}}", method),
-            );
-            return;
-        }
-
-        addOAuthEventListener().then(() => {
-            location.href = `?page=${encodeURIComponent(currentTab)}`;
-        });
+                window.location = `${PUBLIC_API_URL}/api/v1/users/addoauthmethod?method=${method}&code=${res.code}`;
+            })
+            .catch((err) => {
+                alert(`Please report this via our contact page: ${err}`);
+            });
     }
     function loginMethodToggled(method, name) {
         if (loginMethods.includes(method)) {
@@ -848,7 +830,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 8rem;
         color: white;
         display: flex;
@@ -867,7 +849,7 @@
         align-items: center;
     }
     .edit-link {
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         background: transparent;
         border: 0;
@@ -888,7 +870,7 @@
     }
 
     .verify-link {
-        color: dodgerblue;
+        color: blue;
         text-decoration: underline;
         background: transparent;
         border: 0;
@@ -1143,7 +1125,7 @@
         border: 1px solid rgba(0, 0, 0, 0.4);
     }
     .email-edit-save {
-        background: dodgerblue;
+        background: blue;
         color: white;
         font-weight: bold;
     }

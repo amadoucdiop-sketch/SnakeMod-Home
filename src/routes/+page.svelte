@@ -327,7 +327,7 @@
 </script>
 
 <svelte:head>
-    <title>PenguinMod - Home</title>
+    <title>KyloMod - Home</title>
     <meta name="title" content="PenguinMod - Home" />
     <meta property="og:title" content="PenguinMod - Home" />
     <meta property="twitter:title" content="PenguinMod - Home" />
@@ -353,16 +353,15 @@
     <NavigationMargin />
 
     <Alert
-        onlyShowID={"donatee:_3"}
-        text={"PenguinMod is a free-to-use visual coding website. Your support can help us keep the website working!"}
+        onlyShowID={"promoevent:_btoe2"}
+        text={"KylomaskGamer has taken over PenguinMod!"}
         textBreakup={true}
         textColor={"white"}
-        hasImage={true}
-        imgSrc={"/happy.svg"}
-        imgAlt={":D"}
+        hasImage={false}
         hasButton={true}
-        buttonText={"Support"}
-        buttonHref={"/support"}
+        backColor={"#0000ff"}
+        buttonText={"Event Video"}
+        buttonHref={"https://www.youtube.com/watch?v=3CN-4dC4F4k"}
     />
     <StatusAlert />
 
@@ -407,7 +406,7 @@
                     <iframe
                         width="560"
                         height="315"
-                        src="https://www.youtube-nocookie.com/embed/g8zwb4W3G8Q"
+                        src="https://www.youtube-nocookie.com/embed/3CN-4dC4F4k"
                         title="YouTube video player"
                         frameborder="0"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -745,34 +744,30 @@
                 <div class="category-news">
                     <div class="category-news-content">
                         <h2 style="margin-block:4px;">
-                            Retro Remix PenguinJam has been ranked!
+                            KyloMod?? Takeover??
                         </h2>
                         <div style="width:100%">
                             <p>
-                                All of the projects in the Retro Remix PenguinJam have been ranked!
+                                <a href="https://penguinmod.com/profile?user=kylomaskgamer">KylomaskGamer</a>,
+                                previous winner of many PenguinJams, has <i>taken over PenguinMod!</i>
+                                <br />
+                                He wants <i>you</i> to participate in the <i>Kylomask Takeover PenguinJam!</i>
                                 <br />
                                 <br />
-                                Thanks to everyone who participated!
+                                Submit your project by December 31st, 2026 at 6:00 PM EST.
                                 <br />
                                 <br />
-                                If you got a bad score, that's not a bad thing! It means there's room to
-                                improve and you can do better next time around to try and get a higher score.
+                                See the event page for more details!
                             </p>
                             <p style="margin-block-start:4px;">
-                                <a href="https://projects.penguinmod.com/6973390909">4th Anniversary Retro Remix PenguinJam Official Rankings</a>
+                                <a href="https://penguinmod.com/events/kylomasktakeover">Kylomask Takeover PenguinJam</a>
                             </p>
-                            <p>
-                                <i>
-                                    Missed the 4th anniversary celebration?
-                                    <br/>
-                                    <a href="https://www.youtube.com/watch?v=AVIaR7Fn9d4">
-                                        Watch everything we announced here!
-                                    </a>
-                                </i>
+                            <p style="margin-block-start:4px;">
+                                <a href="https://www.youtube.com/watch?v=3CN-4dC4F4k">Event Video</a>
                             </p>
                             <img
-                                src="/events/news/penguinmodfourthanniversary.webp"
-                                alt="PenguinMod Fourth Anniversary"
+                                src="/events/en/kylomasktakeover.webp"
+                                alt="Kylomask Takeover"
                                 style="width:100%;"
                             />
                         </div>
@@ -1128,6 +1123,9 @@
             </div>
         </ContentCategory>
 
+        <a class="door-button" href="/borp">
+            <img src="/secret/borp/door.svg" alt="The Door" />
+        </a>
         {#if isAprilFools()}
             <button class="cat-button" on:click={catSpeak}>
                 <img src="/cat/dave.png" alt="cat" />
@@ -1289,14 +1287,14 @@
         width: 100%;
         padding: 24px 0px 48px;
         border-top: rgba(0, 0, 0, 0.3) 1px solid;
-        background: #00c3ff15;
+        background: #0000ff15;
         font-weight: bold;
         margin-top: 4px;
         /* border-top-left-radius: 20%; */
         /* border-top-right-radius: 20%; */
     }
     .footer a {
-        color: dodgerblue;
+        color: blue;
         font-weight: normal;
         margin: 2px 0px;
     }
@@ -1351,6 +1349,14 @@
         background: none;
         border: 0;
     }
+    .door-button {
+        display: block;
+        margin-left: calc(65% - 48px);
+        height: 48px;
+    }
+    .door-button img {
+        height: 100%;
+    }
     .cat-button p {
         font-size: 20px;
         font-family: "Comic Sans MS", "Arial", sans-serif;
@@ -1362,7 +1368,7 @@
     }
 
     .section-info {
-        background: #00c3ffad;
+        background: #0000ffad;
         height: 24rem;
         color: white;
         display: flex;
@@ -1376,7 +1382,7 @@
         justify-content: space-around;
     }
     .section-links {
-        background: #00c3ff28;
+        background: #0000ff28;
         color: white;
         display: flex;
         flex-direction: row;
